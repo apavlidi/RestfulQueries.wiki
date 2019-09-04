@@ -1,5 +1,3 @@
-## Examples
-
 #### Filtering
 
 Lets say you want to filter the results by searching the text that contains the string "123".
