@@ -15,6 +15,7 @@ If you decide to fix an issue, please be sure to check the comment thread in cas
 **Before submitting a pull request**, please make sure the following is done:
 *  Run: `mvn test` in the repository root.<br/>
 *  Run: `mvn install` in the repository root.<br/>
+> You can run ` mvn verify -PTSuiteReport` to generate reports using [JaCoCo](https://www.jacoco.org/jacoco/)
 
 The core team is monitoring for pull requests. We will review your pull request and either merge it, request changes to it, or close it with an explanation
 
