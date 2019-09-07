@@ -2,6 +2,7 @@
 
 - [Notes](#notes)
 - [Queries](#queries)
+- [Exceptions](#exceptions)
 - [Examples](#examples)
 
 ## Notes
@@ -10,11 +11,11 @@
 The project currently supports the [Queries](#queries) only to a MongoDB database.
 
 ###### Contribute
-If you find any error or any malfunction on the system please report it, or make a pull request to fix it.
+If you find any error or any malfunction on the library please report it, or make a pull request to fix it.
 
 ## Queries
 
-The supported supported queries are: [Sort](#sort), [Select](#select), [Search](#search), [Pagination](#pagination).
+The supported supported queries are: [Sort](#sort), [Select](#select), [Filter](#filter), [Pagination](#pagination).
 
 ### Sort
 In order to specify sorting to the database you have to add the parameter `sort` with value the name of your field of your entity.<br>
@@ -30,11 +31,22 @@ For example defining a parameter `select=username,lastName,firstName` on your ur
 
 ### Pagination
 
-In order to limit the results of your query you have to add the parameter `pageSize` with value a number between greater than or equal to 0.<br>
-For example defining a parameter `pageSize=1` on your url, will only fetch one document of your result set.<br><br>
+In order to limit the results of your query you have to add the parameter `pageSize` with value a number between greater than or equal to 0.For example defining a parameter `pageSize=1` on your url, will only fetch one document of your result set.<br><br>
 
 You can specify the page of your result set by adding the parameter `page` with value a number between greater than or equal to 0.<br>
-For example defining a parameter `page=0` on your url, will fetch the first page of documents .<br><br>
+For example defining a parameter `page=0` on your url and a `pageSize=2`, will fetch the first page of two documents.<br>
+If you don't specify the limit of results then a subset will be returned depending of the value of the `page` parameter. Here are some examples:
+* Defining a parameter `page=0` on your url **without** a `pageSize`, will fetch all the results.<br>
+* Defining a parameter `page=1` on your url **without** a `pageSize`, will fetch all the results except the first document.<br>
+* Defining a parameter `page=2` on your url **without** a `pageSize`, will fetch all the results except the first two documents.<br>
+
+### Filter
+In order to query your results you have to add the parameter `q` with value a json object.<br>
+For example defining a parameter `q={"age":"18"}` on your url, will only fetch the documents that fulfill that query, in our case the age has to be equal to 18.<br><br>
+
+## Exceptions
+
+Defining wrong query parameters will throw a `WrongQueryParam` with a human readable message to specify the type of the error.
 
 ## Examples
 
