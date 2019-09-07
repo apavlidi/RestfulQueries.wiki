@@ -1,3 +1,43 @@
+## Contents
+
+- [Notes](#notes)
+- [Queries](#queries)
+- [Examples](#examples)
+
+## Notes
+
+###### Supported Projects
+The project currently supports the [Queries](#queries) only to a MongoDB database.
+
+###### Contribute
+If you find any error or any malfunction on the system please report it, or make a pull request to fix it.
+
+## Queries
+
+The supported supported queries are: [Sort](#sort), [Select](#select), [Search](#search), [Pagination](#pagination).
+
+### Sort
+In order to specify sorting to the database you have to add the parameter `sort` with value the name of your field of your entity.<br>
+For example defining a parameter `sort=firstName` on your url, will sort the results based on the `firstName` field with **ascending** order.<br><br>
+You can define a **descending** order by adding the `-` symbol in front of your field.<br>
+For example defining a parameter `sort=-date` on your url, will sort the results based on the `date` field with descending order.<br>
+
+### Select
+In order to specify specific fields to be returned you have to add the parameter `select` with value the names of your fields of your entity.<br>
+For example defining a parameter `select=username,lastName,firstName` on your url, will only fetch the fields `username`, `lastName`, `firstName`.<br><br>
+
+> **Note:** Remaining fields will be returned with null value.
+
+### Pagination
+
+In order to limit the results of your query you have to add the parameter `pageSize` with value a number between greater than or equal to 0.<br>
+For example defining a parameter `pageSize=1` on your url, will only fetch one document of your result set.<br><br>
+
+You can specify the page of your result set by adding the parameter `page` with value a number between greater than or equal to 0.<br>
+For example defining a parameter `page=0` on your url, will fetch the first page of documents .<br><br>
+
+## Examples
+
 #### Filtering
 
 Lets say you want to filter the results by searching the text that contains the string "123".
